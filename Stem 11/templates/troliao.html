@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Trợ lí ảo Bio-Tech</title>
+    <!-- Thư viện Font và Icon -->
+    <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="{{url_for('static',filename='troliao.css')}}">
+</head>
+
+<body>
+    <div class="chat-wrapper">
+        <header class="chat-header">
+            <a href="{{ url_for('trang_chu') }}" class="back-btn">
+                <i class="fas fa-arrow-left"></i> Quay lại
+            </a>
+            <div class="header-info">
+                <div class="bot-avatar">
+                    <i class="fas fa-robot"></i>
+                </div>
+                <div>
+                    <h2>Trợ lí ảo </h2>
+                    <p>Đang hoạt động • Sẵn sàng hỗ trợ</p>
+                </div>
+            </div>
+            <div class="header-actions">
+                <i class="fas fa-ellipsis-v"></i>
+            </div>
+        </header>
+
+        <div class="chat-content" id="chat-content">
+            <div class="message ai">
+                <div class="avatar"><i class="fas fa-robot"></i></div>
+                <div class="msg-bubble">
+                    Xin chào! Cần tư vấn hay hỏi đáp về vấn đề sinh lý cây trồng? Hãy nhắn cho mình nhé!
+                </div>
+            </div>
+            {%for msg in trochuyen%}
+            <div class="message user">
+                <div class="msg-bubble">{{msg.user}}</div>
+            </div>
+            <div class="message ai">
+                <div class="avatar"><i class="fas fa-robot"></i></div>
+                <div class="msg-bubble">{{msg.ai | safe}}</div>
+            </div>
+            {%endfor%}
+        </div>
+
+        <form method="POST" class="chat-input-container">
+            <div class="input-glass">
+                <input type="text" name="message" placeholder="Nhập vấn đề cây trồng của bạn..." required
+                    autocomplete="off">
+                <button type="submit" class="send-btn">
+                    <i class="fas fa-paper-plane"></i>
+                </button>
+            </div>
+        </form>
+    </div>
+
+    <script>
+        // Tự động cuộn xuống tin nhắn mới nhất
+        const chatContent = document.getElementById('chat-content');
+        chatContent.scrollTop = chatContent.scrollHeight;
+    </script>
+</body>
+
+</html>

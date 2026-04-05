@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bio-Tech - Chẩn Đoán Dinh Dưỡng Khoáng</title>
+    <!-- Thư viện Font và Icon -->
+    <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="{{ url_for('static', filename='modau.css') }}">
+</head>
+
+<body>
+
+    <!-- Thanh tieu de -->
+    <header class="header-nav">
+        <div class="logo">
+            <i class="fas fa-leaf"></i> PQA - THS - BioTech
+        </div>
+        <input type="checkbox" id="menu-toggle" class="menu-toggle">
+        <label for="menu-toggle" class="menu-icon"><i class="fas fa-bars"></i></label>
+        <nav class="cacnutdieuhuong">
+            <a href="#loinoidau"><i class="fas fa-info-circle"></i> Giới thiệu</a>
+            <a href="#tinhnang"><i class="fas fa-star"></i> Tính năng</a>
+            <a href="#huongdan"><i class="fas fa-book"></i> Hướng dẫn</a>
+        </nav>
+    </header>
+
+    <main>
+        <!-- loi noi dau -->
+        <section id="loinoidau" class="section-container">
+            <div class="intro-container glass-panel">
+                <header class="intro-header">
+                    <span class="tag"><i class="fas fa-microscope"></i> Dự án STEM lớp 11</span>
+                    <h1>Website Hỗ Trợ Chẩn Đoán Dinh Dưỡng Khoáng</h1>
+                </header>
+
+                <div class="intro-content">
+                    <div class="text-block">
+                        <h2>Lời nói đầu</h2>
+                        <p>Kính thưa Ban giám khảo và mọi người, trong chương trình <strong>Sinh học lớp 11</strong>,
+                            phần <em>"Dinh dưỡng khoáng ở thực vật"</em> là một mảng kiến thức vô cùng quan trọng nhưng
+                            cũng đầy thách thức. Việc nhận biết cây đang thiếu hụt nguyên tố nào qua các triệu chứng
+                            trên lá thường mang tính cảm quan và dễ nhầm lẫn.</p>
+                        <p>Dự án này ra đời với mục tiêu <strong>"Số hóa quy trình chẩn đoán bệnh cây trồng"</strong>.
+                            Bằng cách kết hợp giữa kiến thức sinh lý học thực vật và công nghệ xử lý hình ảnh, chúng em
+                            đã xây dựng một hệ thống ảo hỗ trợ người dùng phân tích chính xác các triệu chứng thiếu hụt
+                            khoáng chỉ trong vài giây.</p>
+                    </div>
+
+                    <div class="stem-grid">
+                        <div class="stem-box">
+                            <div class="stem-icon" style="color: #4CAF50;"><i class="fas fa-flask"></i></div>
+                            <div class="stem-letter">S</div>
+                            <h3>Science</h3>
+                            <p>Ứng dụng kiến thức sinh học vào thực tiễn.</p>
+                        </div>
+                        <div class="stem-box">
+                            <div class="stem-icon" style="color: #2196F3;"><i class="fas fa-laptop-code"></i></div>
+                            <div class="stem-letter">T</div>
+                            <h3>Technology</h3>
+                            <p>Sử dụng Python, HTML/CSS và OpenCV.</p>
+                        </div>
+                        <div class="stem-box">
+                            <div class="stem-icon" style="color: #FF9800;"><i class="fas fa-cogs"></i></div>
+                            <div class="stem-letter">E</div>
+                            <h3>Engineering</h3>
+                            <p>Quy trình xử lý dữ liệu chuẩn xác.</p>
+                        </div>
+                        <div class="stem-box">
+                            <div class="stem-icon" style="color: #E91E63;"><i class="fas fa-calculator"></i></div>
+                            <div class="stem-letter">M</div>
+                            <h3>Math</h3>
+                            <p>Thuật toán phân tích tỉ lệ sắc tố trên lá.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- the tinh nag -->
+        <section id="tinhnang" class="section-container">
+            <div class="tinhnang-wrapper">
+                <header class="section-header glass-panel">
+                    <h2 class="title">Các Tính Năng Vượt Trội</h2>
+                    <p class="subtitle">Tiện lợi - Nhanh chóng - Chuẩn xác - Tinh gọn</p>
+                </header>
+                <div class="card-gr">
+                    <a href="{{ url_for('trang_chinh_anh') }}" class="thetinhnang glass-panel">
+                        <div class="icon-wrap"><i class="fas fa-camera-retro"></i></div>
+                        <h4 class="card-title">Phân tích qua ảnh</h4>
+                        <p class="motatinhnang">Tải ảnh lên để hệ thống tự động xử lý và nhận dạng khoáng chất bị thiếu.
+                        </p>
+                        <span class="action-text">Trải nghiệm ngay <i class="fas fa-arrow-right"></i></span>
+                    </a>
+
+                    <a href="{{ url_for('trang_chinh_trieuchung') }}" class="thetinhnang glass-panel">
+                        <div class="icon-wrap"><i class="fas fa-tasks"></i></div>
+                        <h4 class="card-title">Chẩn đoán triệu chứng</h4>
+                        <p class="motatinhnang">Tra cứu thủ công thông qua việc chọn các dấu hiệu xuất hiện trên cây
+                            trồng.</p>
+                        <span class="action-text">Trải nghiệm ngay <i class="fas fa-arrow-right"></i></span>
+                    </a>
+
+                    <a href="{{ url_for('troliao') }}" class="thetinhnang glass-panel">
+                        <div class="icon-wrap"><i class="fas fa-robot"></i></div>
+                        <h4 class="card-title">Trợ lí ảo AI</h4>
+                        <p class="motatinhnang">Giáp đáp toàn bộ mọi thắc mắc của bạn về sinh lý ở thực vật bằng nền
+                            tảng AI.</p>
+                        <span class="action-text">Trải nghiệm ngay <i class="fas fa-arrow-right"></i></span>
+                    </a>
+
+                    <a href="{{ url_for('trang_chinh_than') }}" class="thetinhnang glass-panel">
+                        <div class="icon-wrap"><i class="fas fa-tree"></i></div>
+                        <h4 class="card-title">Phân tích thân cây</h4>
+                        <p class="motatinhnang">Chẩn đoán các bệnh vi sinh vật và dinh dưỡng xuất hiện trên thân cây.
+                        </p>
+                        <span class="action-text">Trải nghiệm ngay <i class="fas fa-arrow-right"></i></span>
+                    </a>
+
+                    <a href="{{ url_for('virtual_lab') }}" class="thetinhnang glass-panel">
+                        <div class="icon-wrap"><i class="fas fa-flask-vial"></i></div>
+                        <h4 class="card-title">Phòng TN ảo</h4>
+                        <p class="motatinhnang">Thực nghiệm mô phỏng thiếu hụt dinh dưỡng trên lá kỹ thuật số 3D.</p>
+                        <span class="action-text">Thí nghiệm ngay <i class="fas fa-arrow-right"></i></span>
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- Huong dan -->
+        <section id="huongdan" class="section-container">
+            <div class="guide-container">
+                <header class="section-header glass-panel">
+                    <h2><i class="fas fa-book-reader"></i> Hưỡng dẫn sử dụng</h2>
+                    <p>Hãy xem qua hướng dẫn để hệ thống có thể hoạt động chính xác nhất.</p>
+                </header>
+
+                <div class="guide-grid">
+                    <article class="guide-card glass-panel">
+                        <div class="card-title">
+                            <div class="icon"><i class="fas fa-camera"></i></div>
+                            <h3>Khi chụp ảnh lá</h3>
+                        </div>
+                        <ul class="rule-list">
+                            <li><strong>Phông nền trắng:</strong> Lót tờ giấy trắng nhẵn dưới lá để loại bỏ các vùng
+                                nhiễu màng ngoài.</li>
+                            <li><strong>Ánh sáng:</strong> Chụp dưới luồng sáng tự nhiên tốt nhất, tránh flash gây chói
+                                lóa bề mặt ảnh.</li>
+                            <li><strong>Bóng đổ:</strong> Không để bóng người đè lên lá khiến cơ chế OpenCV nhầm lẫn là
+                                vết cháy đen.</li>
+                            <li><strong>Chất lượng:</strong> Camera chụp ảnh sắc nét, giữ nguyên bản gốc mộc, không
+                                blend màu qua filter máy ảnh.</li>
+                        </ul>
+                    </article>
+
+                    <article class="guide-card glass-panel">
+                        <div class="card-title">
+                            <div class="icon"><i class="fas fa-clipboard-list"></i></div>
+                            <h3>Khi chọn triệu chứng</h3>
+                        </div>
+                        <ul class="rule-list">
+                            <li><strong>Vị trí xuất hiện:</strong> Chú ý xem dấu vết triệu chứng nằm ở lá già dưới gốc
+                                hay lá non trên ngọn cành đầu tiên.</li>
+                            <li><strong>Chi tiết màu sắc:</strong> Gân lá mất màu hay phiến lá? Có đốm hoại tử viền
+                                đỏ/cam hay không? Vết thương có khô lại?</li>
+                            <li><strong>Quan sát:</strong> Khuyên dùng so sánh với một chiếc lá khỏe mạnh hoàn toàn cùng
+                                loại để nhận thấy rõ yếu tố lạ.</li>
+                        </ul>
+                    </article>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!--phan ket-->
+    <footer class="site-footer">
+        <div class="footer-content">
+            <div class="footer-col about">
+                <h4><i class="fas fa-leaf"></i> PQA - THS - BioTech</h4>
+                <p>Sản phẩm nghiên cứu khoa học STEM Sinh học do tập thể học sinh lớp 11A3 THPT Tây Nam nghiên cứu và
+                    phát triển để hỗ trợ việc giảng dạy và học tập phân môn Sinh.</p>
+            </div>
+
+            <div class="footer-col links">
+                <h4>Khám phá hệ thống</h4>
+                <a href="#loinoidau">Giới thiệu dự án</a>
+                <a href="#tinhnang">Khám phá tính năng lõi</a>
+                <a href="#huongdan">Hướng dẫn sử dụng chi tiết</a>
+            </div>
+
+            <div class="footer-col social">
+                <h4>Về chúng tôi</h4>
+                <div class="social-icons">
+                    <a href="#" class="yt"><i class="fab fa-youtube"></i></a>
+                    <a href="#" class="tt"><i class="fab fa-tiktok"></i></a>
+                    <a href="#" class="fb"><i class="fab fa-facebook-f"></i></a>
+                </div>
+                <p class="email"><i class="fas fa-envelope"></i> support@thptaynameschool.vn</p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <a href="{{ url_for('thanh_vien') }}">Thành viên nhóm</a>
+            <p>&copy; 2026 Được thực hiện bởi Phạm Quang Anh và Trần Hoàng Sơn</p>
+        </div>
+    </footer>
+
+    <script>
+        // Hiệu ứng Glass Header khi cuộn
+        window.addEventListener('scroll', () => {
+            const header = document.querySelector('.header-nav');
+            if (window.scrollY > 50) {
+                header.classList.add('scrolled');
+            } else {
+                header.classList.remove('scrolled');
+            }
+        });
+    </script>
+</body>
+
+</html>

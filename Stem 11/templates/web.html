@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Phân tích qua hình ảnh - Bio-Tech</title>
+    <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="{{ url_for('static', filename='web.css') }}">
+</head>
+
+<body>
+    <div class="hop_chinh">
+        <!-- Header -->
+        <header class="app-header">
+            <a href="{{ url_for('trang_chu') }}" class="back-btn">
+                <i class="fas fa-arrow-left"></i> Trang chủ
+            </a>
+            <div class="header-title">
+                <h2>Phân tích qua hình ảnh</h2>
+                <p><i class="fas fa-robot"></i> AI Gemini Vision &nbsp;·&nbsp; <i class="fas fa-microscope"></i> Tham khảo OpenCV</p>
+            </div>
+            <div class="header-icon">
+                <i class="fas fa-leaf"></i>
+            </div>
+        </header>
+
+        <section class="upload-section">
+            <form method="post" enctype="multipart/form-data" class="upload-form">
+                <input type="file" id="file-upload" class="nutnopanh" name="file" accept="image/*" required>
+                <label for="file-upload" class="label-nut-anh">
+                    <i class="fas fa-cloud-upload-alt icon-upload"></i>
+                    <span class="tieudehd">Kéo thả hoặc nhấp để chọn ảnh</span>
+                    <span class="theloai">JPG, PNG (Tối đa 16MB)</span>
+                </label>
+                <p class="canhbao"><i class="fas fa-exclamation-triangle"></i> Vui lòng chụp lá rõ nét, không dùng bộ
+                    lọc màu để đạt độ chính xác cao nhất.</p>
+                <button class="phantich" type="submit">
+                    <i class="fas fa-microscope"></i> Bắt đầu phân tích
+                </button>
+            </form>
+        </section>
+
+        <!-- Thông báo lỗi (Flash) -->
+        {% with messages = get_flashed_messages() %}
+        {% if messages %}
+        <div class="flash-messages">
+            {% for message in messages %}
+            <div class="flash-alert"><i class="fas fa-exclamation-circle"></i> {{ message }}</div>
+            {% endfor %}
+        </div>
+        {% endif %}
+        {% endwith %}
+
+        <!-- Kết quả phân tích -->
+        {% if image_file %}
+        <section class="results-section">
+            <div class="results-container">
+
+                <!-- Cột ảnh & OpenCV -->
+                <div class="image-col">
+                    <div class="image-card">
+                        <h3><i class="fas fa-image"></i> Ảnh tải lên</h3>
+                        <div class="image-wrapper">
+                            <img src="{{ url_for('hien_thi_anh', tenfile=image_file) }}" class="image-preview"
+                                alt="Uploaded leaf">
+                        </div>
+                    </div>
+
+                    {% if opencv_chi_so %}
+                    <div class="opencv-panel">
+                        <div class="opencv-panel-header" onclick="toggleOpencv()">
+                            <span><i class="fas fa-microscope"></i> Thông số màu (OpenCV)</span>
+                            <i class="fas fa-chevron-down" id="cv-chevron"></i>
+                        </div>
+                        <div class="opencv-panel-body" id="cv-body">
+                            <div class="cv-metrics">
+                                <!-- Su dung CSS variable de tranh loi linting va dam bao min/max 100% -->
+                                <div class="cv-metric">
+                                    <span class="cv-label">Vùng vàng</span>
+                                    <div class="cv-bar-wrap">
+                                        <div class="cv-bar cv-bar-vang" style="width: min(calc({{ opencv_chi_so.tile_vang }} * 5%), 100%)"></div>
+                                    </div>
+                                    <span class="cv-val">{{ opencv_chi_so.tile_vang }}%</span>
+                                </div>
+                                <div class="cv-metric">
+                                    <span class="cv-label">Vùng nâu</span>
+                                    <div class="cv-bar-wrap">
+                                        <div class="cv-bar cv-bar-nau" style="width: min(calc({{ opencv_chi_so.tile_nau }} * 5%), 100%)"></div>
+                                    </div>
+                                    <span class="cv-val">{{ opencv_chi_so.tile_nau }}%</span>
+                                </div>
+                                <div class="cv-metric">
+                                    <span class="cv-label">Xanh đậm</span>
+                                    <div class="cv-bar-wrap">
+                                        <div class="cv-bar cv-bar-xanh" style="width: min(calc({{ opencv_chi_so.tile_xanhdam }} * 5%), 100%)"></div>
+                                    </div>
+                                    <span class="cv-val">{{ opencv_chi_so.tile_xanhdam }}%</span>
+                                </div>
+                                <div class="cv-metric">
+                                    <span class="cv-label">Gân lá</span>
+                                    <div class="cv-bar-wrap">
+                                        <div class="cv-bar cv-bar-gan" style="width: min(calc({{ opencv_chi_so.matdo_ganla }} * 10%), 100%)"></div>
+                                    </div>
+                                    <span class="cv-val">{{ opencv_chi_so.matdo_ganla }}%</span>
+                                </div>
+                            </div>
+                            <p class="cv-goi-y">
+                                <i class="fas fa-info-circle"></i> 
+                                {% if opencv_goi_y %}
+                                OpenCV gợi ý: <strong>{{ opencv_goi_y | join(', ') }}</strong>
+                                {% else %}
+                                OpenCV không thấy dấu hiệu bất thường.
+                                {% endif %}
+                                <br><small><i>(Chỉ số này dùng để AI Gemini đối chiếu)</i></small>
+                            </p>
+                        </div>
+                    </div>
+                    {% endif %}
+                </div>
+
+                <!-- Cột kết quả AI -->
+                {% if results %}
+                <div class="content-col">
+                    <div class="result-header">
+                        {% if la_fallback %}
+                        <div class="fallback-notice">
+                            <i class="fas fa-exclamation-triangle"></i>
+                            AI Gemini tạm thời bận — đang dùng OpenCV (độ chính xác thấp hơn).
+                        </div>
+                        {% endif %}
+                        
+                        <h3><i class="fas fa-robot"></i> Kết luận từ AI Gemini</h3>
+                        <p class="sub-headertext">
+                            {% if results[0].tenchat == 'Lá khỏe mạnh' %}
+                            Tuyệt vời! AI xác nhận lá cây của bạn đang:
+                            {% else %}
+                            Dựa trên quan sát thực tế và dữ liệu OpenCV, AI kết luận:
+                            {% endif %}
+                        </p>
+                    </div>
+
+                    <div class="elements-grid">
+                        {% for chat in results %}
+                        <div class="element-card {% if chat.tenchat == 'Lá khỏe mạnh' %}element-card-healthy{% endif %}">
+                            <div class="element-card-header">
+                                <h4 class="element-name">
+                                    {% if chat.tenchat == 'Lá khỏe mạnh' %}
+                                    <i class="fas fa-check-circle" style="color:#4caf50"></i>
+                                    {% else %}
+                                    <i class="fas fa-flask"></i>
+                                    {% endif %}
+                                    {{ chat.tenchat }}
+                                </h4>
+                                <span class="badge badge-ai"><i class="fas fa-robot"></i> AI</span>
+                            </div>
+                            <div class="element-info">
+                                <div class="info-block">
+                                    <strong>Triệu chứng:</strong>
+                                    <p>{{ chat.trieuchung }}</p>
+                                    {% if chat.link_tracuu %}
+                                    <button class="btn-sm btn-outline" type="button"
+                                        onclick="window.open('{{chat.link_tracuu}}','_blank')">Chi tiết</button>
+                                    {% endif %}
+                                </div>
+                                <div class="info-block advice-block">
+                                    <strong>Lời khuyên:</strong>
+                                    <p>{{ chat.goi_y_bosung }}</p>
+                                    {% if chat.link_mua %}
+                                    <button class="btn-sm btn-solid" type="button"
+                                        onclick="window.open('{{ chat.link_mua }}', '_blank')">Mua giải pháp</button>
+                                    {% endif %}
+                                </div>
+                            </div>
+                        </div>
+                        {% endfor %}
+                    </div>
+
+                    <p class="disclaimer">
+                        <i class="fas fa-shield-alt"></i> Phân tích bởi <strong>Gemini 2.5 Flash</strong>. Luôn ưu tiên quan sát trực tiếp.
+                    </p>
+                </div>
+                {% endif %}
+            </div>
+
+            {% if results %}
+            <!-- Phản hồi -->
+            <div class="feedback-section">
+                <h4>Đánh giá này có ích cho bạn không?</h4>
+                <div class="feedback-btn-group">
+                    <button type="button" class="btn-like" onclick="guiDanhGia('Hữu ích')">
+                        <i class="fas fa-thumbs-up"></i> Hữu ích
+                    </button>
+                    <button type="button" class="btn-dislike" onclick="guiDanhGia('Không đúng')">
+                        <i class="fas fa-thumbs-down"></i> Chưa chính xác
+                    </button>
+                </div>
+            </div>
+            {% endif %}
+        </section>
+        {% endif %}
+    </div>
+
+    <!-- Thông báo cảm ơn -->
+    <div id="loicamon" class="loicamon">
+        <i class="fas fa-check-circle"></i> Cảm ơn bạn đã đóng góp phản hồi!
+    </div>
+
+    <!-- Loading Overlay -->
+    <div id="loading-overlay" style="display:none">
+        <div class="loading-box">
+            <div class="loading-spinner"><i class="fas fa-leaf fa-spin"></i></div>
+            <h3>Đang phân tích ảnh...</h3>
+            <p id="loading-step"><i class="fas fa-microscope"></i> Khởi động thị giác mãy tính...</p>
+            <div class="loading-bar"><div class="loading-bar-fill"></div></div>
+        </div>
+    </div>
+
+    <script src="{{ url_for('static', filename='hieuung.js') }}"></script>
+    <script>
+        // Cap nhat ten file
+        document.getElementById('file-upload').addEventListener('change', function (e) {
+            let fileName = e.target.files[0]?.name;
+            if (fileName) {
+                document.querySelector('.tieudehd').textContent = fileName;
+                document.querySelector('.icon-upload').className = "fas fa-check-circle icon-upload success";
+            }
+        });
+
+        // Thu gon panel OpenCV
+        function toggleOpencv() {
+            const body = document.getElementById('cv-body');
+            const chev = document.getElementById('cv-chevron');
+            body.classList.toggle('collapsed');
+            chev.style.transform = body.classList.contains('collapsed') ? 'rotate(-90deg)' : 'rotate(0deg)';
+        }
+
+        // Xu ly loading
+        document.querySelector('.upload-form').addEventListener('submit', function () {
+            const btn = document.querySelector('.phantich');
+            btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Đang xử lý...';
+            btn.disabled = true;
+            document.getElementById('loading-overlay').style.display = 'flex';
+
+            const steps = [
+                '<i class="fas fa-microscope"></i> OpenCV đang đo màu sắc lá...',
+                '<i class="fas fa-robot"></i> AI Gemini đang phân tích hình ảnh...',
+                '<i class="fas fa-brain"></i> Kết hợp dữ liệu và kết luận...',
+            ];
+            let i = 0;
+            const stepEl = document.getElementById('loading-step');
+            setInterval(() => {
+                i = (i + 1) % steps.length;
+                stepEl.innerHTML = steps[i];
+            }, 2500);
+        });
+
+        // Gui danh gia khong load lai trang
+        function guiDanhGia(v) {
+            console.log("Danh gia:", v);
+            const alertBox = document.getElementById('loicamon');
+            alertBox.style.display = 'block';
+            setTimeout(() => { alertBox.style.display = 'none'; }, 3000);
+            
+            // Vo hieu hoa nut sau khi bam
+            document.querySelectorAll('.feedback-btn-group button').forEach(b => b.disabled = true);
+        }
+    </script>
+</body>
+
+</html>

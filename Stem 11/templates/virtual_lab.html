@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Phòng Thí Nghiệm Ảo - BioTech STEM</title>
+    <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="{{ url_for('static', filename='modau.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='virtual_lab.css') }}">
+</head>
+
+<body class="lab-body">
+
+    <header class="header-nav">
+        <div class="logo">
+            <i class="fas fa-flask-vial"></i> PQA - THS - BioTech Lab
+        </div>
+        <nav class="cacnutdieuhuong">
+            <a href="{{ url_for('trang_chu') }}"><i class="fas fa-home"></i> Trang chủ</a>
+            <a href="#" id="reset-btn"><i class="fas fa-sync-alt"></i> Reset</a>
+        </nav>
+    </header>
+
+    <main class="lab-container">
+        <div class="lab-layout">
+            <!-- Left Panel: Controls -->
+            <section class="control-panel glass-panel">
+                <h2 class="panel-title"><i class="fas fa-sliders-h"></i> Bảng Điều Khiển</h2>
+                <p class="panel-subtitle">Loại bỏ dưỡng chất để quan sát</p>
+
+                <div class="nutrient-scroll-area">
+                    <h3 class="group-title">Nguyên tố Đa lượng (Macro)</h3>
+                    <div class="nutrient-grid">
+                        <!-- N, P, K, Ca, Mg, S -->
+                        <div class="nutrient-card" data-nutrient="N">
+                            <label class="switch"><input type="checkbox" id="toggle-N" class="nutrient-toggle"><span
+                                    class="slider"></span></label>
+                            <div class="nutrient-info"><span class="symbol">N</span><span class="name">Nitơ</span></div>
+                        </div>
+                        <div class="nutrient-card" data-nutrient="P">
+                            <label class="switch"><input type="checkbox" id="toggle-P" class="nutrient-toggle"><span
+                                    class="slider"></span></label>
+                            <div class="nutrient-info"><span class="symbol">P</span><span class="name">Photpho</span>
+                            </div>
+                        </div>
+                        <div class="nutrient-card" data-nutrient="K">
+                            <label class="switch"><input type="checkbox" id="toggle-K" class="nutrient-toggle"><span
+                                    class="slider"></span></label>
+                            <div class="nutrient-info"><span class="symbol">K</span><span class="name">Kali</span></div>
+                        </div>
+                        <div class="nutrient-card" data-nutrient="Ca">
+                            <label class="switch"><input type="checkbox" id="toggle-Ca" class="nutrient-toggle"><span
+                                    class="slider"></span></label>
+                            <div class="nutrient-info"><span class="symbol">Ca</span><span class="name">Canxi</span>
+                            </div>
+                        </div>
+                        <div class="nutrient-card" data-nutrient="Mg">
+                            <label class="switch"><input type="checkbox" id="toggle-Mg" class="nutrient-toggle"><span
+                                    class="slider"></span></label>
+                            <div class="nutrient-info"><span class="symbol">Mg</span><span class="name">Magie</span>
+                            </div>
+                        </div>
+                        <div class="nutrient-card" data-nutrient="S">
+                            <label class="switch"><input type="checkbox" id="toggle-S" class="nutrient-toggle"><span
+                                    class="slider"></span></label>
+                            <div class="nutrient-info"><span class="symbol">S</span><span class="name">Lưu huỳnh</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <h3 class="group-title">Nguyên tố Vi lượng (Micro)</h3>
+                    <div class="nutrient-grid">
+                        <!-- Fe, Mn, B, Zn, Cu, Mo, Cl -->
+                        <div class="nutrient-card" data-nutrient="Fe">
+                            <label class="switch"><input type="checkbox" id="toggle-Fe" class="nutrient-toggle"><span
+                                    class="slider"></span></label>
+                            <div class="nutrient-info"><span class="symbol">Fe</span><span class="name">Sắt</span></div>
+                        </div>
+                        <div class="nutrient-card" data-nutrient="Mn">
+                            <label class="switch"><input type="checkbox" id="toggle-Mn" class="nutrient-toggle"><span
+                                    class="slider"></span></label>
+                            <div class="nutrient-info"><span class="symbol">Mn</span><span class="name">Mangan</span>
+                            </div>
+                        </div>
+                        <div class="nutrient-card" data-nutrient="B">
+                            <label class="switch"><input type="checkbox" id="toggle-B" class="nutrient-toggle"><span
+                                    class="slider"></span></label>
+                            <div class="nutrient-info"><span class="symbol">B</span><span class="name">Bo</span></div>
+                        </div>
+                        <div class="nutrient-card" data-nutrient="Zn">
+                            <label class="switch"><input type="checkbox" id="toggle-Zn" class="nutrient-toggle"><span
+                                    class="slider"></span></label>
+                            <div class="nutrient-info"><span class="symbol">Zn</span><span class="name">Kẽm</span></div>
+                        </div>
+                        <div class="nutrient-card" data-nutrient="Cu">
+                            <label class="switch"><input type="checkbox" id="toggle-Cu" class="nutrient-toggle"><span
+                                    class="slider"></span></label>
+                            <div class="nutrient-info"><span class="symbol">Cu</span><span class="name">Đồng</span>
+                            </div>
+                        </div>
+                        <div class="nutrient-card" data-nutrient="Mo">
+                            <label class="switch"><input type="checkbox" id="toggle-Mo" class="nutrient-toggle"><span
+                                    class="slider"></span></label>
+                            <div class="nutrient-info"><span class="symbol">Mo</span><span class="name">Molypden</span>
+                            </div>
+                        </div>
+                        <div class="nutrient-card" data-nutrient="Cl">
+                            <label class="switch"><input type="checkbox" id="toggle-Cl" class="nutrient-toggle"><span
+                                    class="slider"></span></label>
+                            <div class="nutrient-info"><span class="symbol">Cl</span><span class="name">Clo</span></div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="health-status">
+                    <div class="status-label">Độ khỏe của cây: <span id="health-value">100%</span></div>
+                    <div class="health-bar-container">
+                        <div id="health-bar" class="health-bar" style="width: 100%;"></div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Center: Leaf Visualizer -->
+            <section class="visualizer">
+                <div class="leaf-box">
+                    <div class="scanner-line"></div>
+                    <svg id="leaf-svg" viewBox="0 0 500 500" xmlns="http://www.w3.org/2000/svg">
+                        <!-- Background Glow -->
+                        <defs>
+                            <filter id="glow">
+                                <feGaussianBlur stdDeviation="5" result="coloredBlur" />
+                                <feMerge>
+                                    <feMergeNode in="coloredBlur" />
+                                    <feMergeNode in="SourceGraphic" />
+                                </feMerge>
+                            </filter>
+                        </defs>
+
+                        <!-- Leaf Shape -->
+                        <g id="leaf-container">
+                            <!-- Base Leaf Surface -->
+                            <path id="leaf-base" class="leaf-part healthy"
+                                d="M250,450 C250,450 100,350 100,200 C100,50 250,50 250,50 C250,50 400,50 400,200 C400,350 250,450 250,450 Z" />
+
+                            <!-- Veins (Gân lá) -->
+                            <g id="leaf-veins" class="leaf-part healthy">
+                                <line x1="250" y1="450" x2="250" y2="50" stroke-width="4" />
+                                <path d="M250,380 Q300,350 350,320" fill="none" stroke-width="2" />
+                                <path d="M250,380 Q200,350 150,320" fill="none" stroke-width="2" />
+                                <path d="M250,300 Q320,260 380,220" fill="none" stroke-width="2" />
+                                <path d="M250,300 Q180,260 120,220" fill="none" stroke-width="2" />
+                                <path d="M250,220 Q330,180 390,130" fill="none" stroke-width="2" />
+                                <path d="M250,220 Q170,180 110,130" fill="none" stroke-width="2" />
+                                <path d="M250,140 Q300,110 340,80" fill="none" stroke-width="2" />
+                                <path d="M250,140 Q200,110 160,80" fill="none" stroke-width="2" />
+                            </g>
+
+                            <!-- Special Effects Layers (Initially hidden) -->
+                            <path id="leaf-edges" class="leaf-part hidden"
+                                d="M250,450 C250,450 100,350 100,200 C100,50 250,50 250,50 C250,50 400,50 400,200 C400,350 250,450 250,450 Z"
+                                style="stroke-width: 10; fill: transparent;" />
+
+                            <!-- Chlorosis Overlay (Magnesium/Iron deficiency) -->
+                            <path id="leaf-chlorosis" class="leaf-part hidden"
+                                d="M250,450 C250,450 100,350 100,200 C100,50 250,50 250,50 C250,50 400,50 400,200 C400,350 250,450 250,450 Z" />
+
+                            <!-- Necrotic Spots (Mn, Zn) -->
+                            <g id="leaf-spots" class="leaf-part hidden">
+                                <circle cx="180" cy="250" r="8" fill="#5D4037" />
+                                <circle cx="320" cy="180" r="12" fill="#5D4037" />
+                                <circle cx="210" cy="120" r="6" fill="#5D4037" />
+                                <circle cx="290" cy="300" r="10" fill="#5D4037" />
+                                <circle cx="150" cy="180" r="5" fill="#5D4037" />
+                            </g>
+
+                            <!-- Terminal Buds/Tips (B, Ca) -->
+                            <path id="leaf-tips" class="leaf-part hidden" d="M250,50 L270,70 L250,90 L230,70 Z"
+                                fill="#212121" />
+                        </g>
+                    </svg>
+                </div>
+            </section>
+
+            <!-- Right Panel: Info -->
+            <section class="info-panel glass-panel">
+                <h2 class="panel-title"><i class="fas fa-info-circle"></i> Thông Tin Khoa Học</h2>
+                <div id="education-content">
+                    <div class="empty-state">
+                        <i class="fas fa-microscope"></i>
+                        <p>Chọn các chất để phân tích tình trạng thiếu hụt của cây.</p>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <script src="{{ url_for('static', filename='virtual_lab.js') }}"></script>
+</body>
+
+</html>

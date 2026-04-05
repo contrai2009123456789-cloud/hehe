@@ -1,0 +1,369 @@
+:root {
+    --bg-dark: #0a0e14;
+    --accent-green: #00ff88;
+    --accent-blue: #00d2ff;
+    --accent-yellow: #f1c40f;
+    --accent-purple: #9b59b6;
+    --accent-brown: #795548;
+    --glass-bg: rgba(20, 30, 48, 0.7);
+    --glass-border: rgba(0, 255, 136, 0.2);
+    --transition-speed: 3s;
+}
+
+.lab-body {
+    background-color: var(--bg-dark);
+    background-image: 
+        radial-gradient(circle at 50% 50%, rgba(0, 255, 136, 0.05) 0%, transparent 70%),
+        linear-gradient(rgba(10, 14, 20, 0.97), rgba(10, 14, 20, 0.97)),
+        url('https://www.transparenttextures.com/patterns/carbon-fibre.png');
+    color: #e0e0e0;
+    font-family: 'Be Vietnam Pro', sans-serif;
+    margin: 0;
+    overflow-x: hidden;
+    min-height: 100vh;
+}
+
+.lab-container {
+    padding: 100px 4% 40px;
+    max-width: 1400px;
+    margin: 0 auto;
+}
+
+.lab-layout {
+    display: grid;
+    grid-template-columns: 320px 1fr 320px;
+    gap: 30px;
+    height: calc(100vh - 160px);
+}
+
+.glass-panel {
+    background: var(--glass-bg);
+    backdrop-filter: blur(15px);
+    border: 1px solid var(--glass-border);
+    border-radius: 20px;
+    padding: 25px;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.4);
+    display: flex;
+    flex-direction: column;
+}
+
+.panel-title {
+    font-size: 1.25rem;
+    font-weight: 700;
+    margin-bottom: 5px;
+    color: var(--accent-green);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.panel-subtitle {
+    font-size: 0.9rem;
+    color: #888;
+    margin-bottom: 20px;
+}
+
+.nutrient-scroll-area {
+    overflow-y: auto;
+    flex-grow: 1;
+    padding-right: 10px;
+}
+
+.nutrient-scroll-area::-webkit-scrollbar {
+    width: 4px;
+}
+
+.nutrient-scroll-area::-webkit-scrollbar-thumb {
+    background: var(--glass-border);
+    border-radius: 4px;
+}
+
+.group-title {
+    font-size: 0.85rem;
+    color: #555;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin: 20px 0 10px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+    padding-bottom: 5px;
+}
+
+/* Control Panel Toggles */
+.nutrient-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    flex-grow: 1;
+}
+
+.nutrient-card {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    background: rgba(255, 255, 255, 0.03);
+    padding: 12px 18px;
+    border-radius: 12px;
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    transition: all 0.3s ease;
+}
+
+.nutrient-card:hover {
+    background: rgba(0, 255, 136, 0.05);
+    border-color: rgba(0, 255, 136, 0.3);
+}
+
+.switch {
+    position: relative;
+    display: inline-block;
+    width: 46px;
+    height: 24px;
+}
+
+.switch input {
+    opacity: 0;
+    width: 0;
+    height: 0;
+}
+
+.slider {
+    position: absolute;
+    cursor: pointer;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-color: #333;
+    transition: .4s;
+    border-radius: 34px;
+}
+
+.slider:before {
+    position: absolute;
+    content: "";
+    height: 18px;
+    width: 18px;
+    left: 3px;
+    bottom: 3px;
+    background-color: white;
+    transition: .4s;
+    border-radius: 50%;
+}
+
+input:checked + .slider {
+    background-color: var(--accent-green);
+}
+
+input:checked + .slider:before {
+    transform: translateX(22px);
+}
+
+.nutrient-info {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.symbol {
+    font-weight: 900;
+    font-size: 1.1rem;
+    color: var(--accent-green);
+    width: 30px;
+}
+
+.name {
+    font-size: 0.95rem;
+}
+
+/* Health Bar */
+.health-status {
+    margin-top: 30px;
+}
+
+.status-label {
+    font-size: 0.9rem;
+    margin-bottom: 8px;
+}
+
+.health-bar-container {
+    height: 8px;
+    background: #222;
+    border-radius: 4px;
+    overflow: hidden;
+}
+
+.health-bar {
+    height: 100%;
+    background: linear-gradient(90deg, #ff4d4d, #00ff88);
+    transition: width 1s ease-in-out;
+}
+
+/* Visualizer (Center) */
+.visualizer {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: radial-gradient(circle, rgba(0, 255, 136, 0.1) 0%, transparent 70%);
+}
+
+.leaf-box {
+    width: 100%;
+    height: 100%;
+    position: relative;
+}
+
+#leaf-svg {
+    width: 100%;
+    height: 100%;
+    max-height: 500px;
+    filter: drop-shadow(0 0 20px rgba(0, 255, 136, 0.2));
+}
+
+.scanner-line {
+    position: absolute;
+    width: 100%;
+    height: 2px;
+    background: linear-gradient(to right, transparent, var(--accent-green), transparent);
+    top: 0;
+    left: 0;
+    opacity: 0.3;
+    animation: scan 4s linear infinite;
+    z-index: 5;
+    pointer-events: none;
+}
+
+@keyframes scan {
+    0% { top: 10%; }
+    100% { top: 90%; }
+}
+
+/* Leaf States & Animations */
+.leaf-part {
+    transition: all var(--transition-speed) cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Default Healthy State */
+.healthy {
+    fill: #2ecc71; /* Strong Green */
+    stroke: #27ae60;
+    stroke-width: 2;
+}
+
+#leaf-veins.healthy {
+    stroke: #1e8449;
+    fill: none;
+}
+
+/* Nutrient Deficiencies */
+
+/* Nitrogen (N): General yellowing */
+.leaf-n-deficient {
+    fill: #f4d03f !important; /* Yellow-Light Green */
+    stroke: #d4ac0d !important;
+}
+
+/* Phosphorus (P): Dark green with purple tint */
+.leaf-p-deficient {
+    fill: #145a32 !important; /* Extremely Dark Green */
+    filter: drop-shadow(0 0 10px rgba(155, 89, 182, 0.5));
+    stroke: #5b2c6f !important;
+}
+
+/* Potassium (K): Burnt edges */
+.leaf-k-edges {
+    stroke: var(--accent-brown) !important;
+    stroke-width: 15 !important;
+    opacity: 0.8;
+}
+
+/* Magnesium (Mg): Interveinal chlorosis (Center yellow, veins green) */
+.leaf-mg-chlorosis {
+    fill: #f1c40f !important;
+    clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%);
+    opacity: 0.6;
+}
+
+/* Iron (Fe): Young leaves yellowing (Tips) */
+.leaf-fe-deficient {
+    fill: #f9e79f !important;
+}
+
+/* Necrotic Spots (Mn, Zn) */
+.leaf-spots-visible {
+    opacity: 1 !important;
+    display: block !important;
+}
+
+/* Terminal Bud Death (B, Ca) */
+.leaf-tips-dead {
+    opacity: 1 !important;
+    fill: #212121 !important;
+    display: block !important;
+}
+
+/* Sulfur (S) & Molybdenum (Mo): Light green/yellowing */
+.leaf-s-mo-deficient {
+    fill: #d4efdf !important;
+}
+
+/* Info Panel Content */
+.info-card h3 {
+    color: var(--accent-green);
+    margin-top: 0;
+    font-size: 1.4rem;
+}
+
+.info-card .role {
+    color: var(--accent-blue);
+    font-weight: 600;
+    margin-bottom: 10px;
+    display: block;
+}
+
+.info-card ul {
+    padding-left: 20px;
+    list-style: none;
+}
+
+.info-card ul li {
+    position: relative;
+    margin-bottom: 10px;
+    line-height: 1.4;
+}
+
+.info-card ul li::before {
+    content: "•";
+    color: var(--accent-green);
+    position: absolute;
+    left: -15px;
+    font-weight: bold;
+}
+
+.empty-state {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    height: 100%;
+    color: #555;
+    text-align: center;
+}
+
+.empty-state i {
+    font-size: 3rem;
+    margin-bottom: 15px;
+    opacity: 0.5;
+}
+
+/* Responsive */
+@media (max-width: 1100px) {
+    .lab-layout {
+        grid-template-columns: 1fr;
+        height: auto;
+    }
+    .lab-container {
+        padding-top: 120px;
+    }
+    .visualizer {
+        min-height: 400px;
+    }
+}

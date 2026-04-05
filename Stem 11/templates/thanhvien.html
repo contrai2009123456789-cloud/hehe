@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Thành Viên Nhóm - BioTech STEM</title>
+    <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="{{ url_for('static', filename='modau.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='thanhvien.css') }}">
+</head>
+
+<body class="thanhvien-body">
+
+    <header class="header-nav">
+        <div class="logo">
+            <i class="fas fa-users"></i> PQA - THS - BioTech
+        </div>
+        <nav class="cacnutdieuhuong">
+            <a href="{{ url_for('trang_chu') }}"><i class="fas fa-home"></i> Trang chủ</a>
+        </nav>
+    </header>
+
+    <main class="thanhvien-container">
+        <header class="page-header glass-panel">
+            <h1>Đội Ngũ Phát Triển Dự Án</h1>
+            <p>Sự kết hợp giữa niềm đam mê sinh học và công nghệ số.</p>
+        </header>
+
+        <div class="members-grid">
+            <!-- Member 1 -->
+            <div class="member-card glass-panel">
+                <div class="avatar-wrap">
+                    <img src="https://ui-avatars.com/api/?name=Pham+Quang+Anh&background=00ff88&color=fff&size=200"
+                        alt="Phạm Quang Anh">
+                    <div class="avatar-border"></div>
+                </div>
+                <div class="member-info">
+                    <h2 class="name">Phạm Quang Anh</h2>
+                    <span class="badge position">Trưởng nhóm</span>
+                    <span class="badge class">Lớp 11A3</span>
+                    <div class="contribution">
+                        <h3>Đóng góp chính:</h3>
+                        <ul>
+                            <li>Xây dựng kiến trúc hệ thống (Python/Flask)</li>
+                            <li>Xây dựng thuật toán xử lý ảnh bằng OpenCV</li>
+                            <li>Thiết kế Giao diện người dùng (UI/UX)</li>
+                            <li>Lập trình chính</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="social-links">
+                    <a href="#"><i class="fab fa-facebook"></i></a>
+                    <a href="#"><i class="fas fa-envelope"></i></a>
+                </div>
+            </div>
+
+            <!-- Member 2 -->
+            <div class="member-card glass-panel">
+                <div class="avatar-wrap">
+                    <img src="https://ui-avatars.com/api/?name=Tran+Hoang+Son&background=00d2ff&color=fff&size=200"
+                        alt="Trần Hoàng Sơn">
+                    <div class="avatar-border"></div>
+                </div>
+                <div class="member-info">
+                    <h2 class="name">Trần Hoàng Sơn</h2>
+                    <span class="badge position">Phó nhóm</span>
+                    <span class="badge class">Lớp 11A3</span>
+                    <div class="contribution">
+                        <h3>Đóng góp chính:</h3>
+                        <ul>
+                            <li>Huấn luyện mô hình AI</li>
+                            <li>Phát triển Chatbot AI</li>
+                            <li>Lên ý tưởng phát triển hệ thống phòng thí nghiệm</li>
+                            <li>Sửa lỗi và đổi mới giao diện</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="social-links">
+                    <a href="#"><i class="fab fa-facebook"></i></a>
+                    <a href="#"><i class="fas fa-envelope"></i></a>
+                </div>
+            </div>
+            <!--thanh vien 3-->
+            <div class="member-card glass-panel">
+                <div class="avatar-wrap">
+                    <img src="https://ui-avatars.com/api/?name=Thai+Thanh+Nhat&background=00d2ff&color=fff&size=200"
+                        alt="Trần Hoàng Sơn">
+                    <div class="avatar-border"></div>
+                </div>
+                <div class="member-info">
+                    <h2 class="name">Thái Thanh Nhật</h2>
+                    <span class="badge position">Trưởng nhóm</span>
+                    <span class="badge class">Lớp 11A3</span>
+                    <div class="contribution">
+                        <h3>Đóng góp chính:</h3>
+                        <ul>
+                            <li>Nghiên cứu kiến thức sinh học thực vật</li>
+                            <li>Xây dựng bộ dữ liệu chẩn đoán dinh dưỡng</li>
+                            <li>Thiết kế các nội dung hướng dẫn sử dụng</li>
+                            <li>Kiểm định độ chính xác của hệ thống</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="social-links">
+                    <a href="#"><i class="fab fa-facebook"></i></a>
+                    <a href="#"><i class="fas fa-envelope"></i></a>
+                </div>
+            </div>
+
+            <div class="member-card glass-panel">
+                <div class="avatar-wrap">
+                    <img src="https://ui-avatars.com/api/?name=Nguyen+Quynh+Giao&background=00d2ff&color=fff&size=200"
+                        alt="Trần Hoàng Sơn">
+                    <div class="avatar-border"></div>
+                </div>
+                <div class="member-info">
+                    <h2 class="name">NGuyễn Quỳnh Giao</h2>
+                    <span class="badge position">Thành viên</span>
+                    <span class="badge class">Lớp 11A3</span>
+                    <div class="contribution">
+                        <h3>Đóng góp chính:</h3>
+                        <ul>
+                            <li>Nghiên cứu kiến thức cần thiết</li>
+                            <li>Tìm kiếm và tổng hợp thông tin</li>
+                            <li>Trình bày báo cáo kết quả nghiên </li>
+                            <li>Kiểm định độ chính xác của hệ thống</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="social-links">
+                    <a href="#"><i class="fab fa-facebook"></i></a>
+                    <a href="#"><i class="fas fa-envelope"></i></a>
+                </div>
+            </div>
+
+            <div class="member-card glass-panel">
+                <div class="avatar-wrap">
+                    <img src="https://ui-avatars.com/api/?name=Nguyen+Ngoc+Gia+Huy&background=00d2ff&color=fff&size=200"
+                        alt="Trần Hoàng Sơn">
+                    <div class="avatar-border"></div>
+                </div>
+                <div class="member-info">
+                    <h2 class="name">Nguyễn Ngọc Gia Huy</h2>
+                    <span class="badge position">Thành viên</span>
+                    <span class="badge class">Lớp 11A3</span>
+                    <div class="contribution">
+                        <h3>Đóng góp chính:</h3>
+                        <ul>
+                            <li>Huấn luyện AI</li>
+                            <li>Hỗ trợ lên ý tưởng</li>
+                            <li>Đánh giá sản phẩm</li>
+                            <li>Kiểm định độ chính xác của hệ thống</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="social-links">
+                    <a href="#"><i class="fab fa-facebook"></i></a>
+                    <a href="#"><i class="fas fa-envelope"></i></a>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer class="site-footer">
+        <div class="footer-bottom">
+            <p>&copy; 2026 Được thực hiện bởi Phạm Quang Anh và Trần Hoàng Sơn</p>
+        </div>
+    </footer>
+
+</body>
+
+</html>

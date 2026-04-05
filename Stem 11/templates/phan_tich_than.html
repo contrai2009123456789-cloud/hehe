@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Phân tích triệu chứng thân cây - Bio-Tech</title>
+    <!-- Thư viện Font và Icon -->
+    <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="{{ url_for('static', filename='phantichchu.css') }}">
+    <style>
+        .advice-block {
+            background: rgba(76, 175, 80, 0.05);
+            border-left: 4px solid #4CAF50;
+            padding: 15px;
+            margin-top: 10px;
+            border-radius: 0 10px 10px 0;
+        }
+        .plants-block {
+            font-style: italic;
+            color: #666;
+            font-size: 0.9rem;
+            margin-top: 10px;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="hopchinh">
+        <!-- Header -->
+        <header class="app-header">
+            <a href="{{ url_for('trang_chu') }}" class="back-btn">
+                <i class="fas fa-arrow-left"></i> Trang chủ
+            </a>
+            <div class="header-title">
+                <h2>Chẩn đoán bệnh ở thân cây</h2>
+                <p>Phát hiện bệnh vi sinh vật và thiếu hụt dinh dưỡng</p>
+            </div>
+            <div class="header-icon">
+                <i class="fas fa-microscope"></i>
+            </div>
+        </header>
+
+        {% if not ketqua %}
+        <!-- Form chọn triệu chứng -->
+        <section class="diagnostic-section">
+            <h3 class="section-subtitle"><i class="fas fa-list-ul"></i> Chọn các dấu hiệu ở thân cây:</h3>
+            <form method="POST" class="symptom-form">
+                <div class="symptom-grid">
+                    {% for trieuchung in danhsach_trieuchung %}
+                    <label class="symptom-item">
+                        <input type="checkbox" name="trieuchung" value="{{ trieuchung }}" {% if trieuchung in
+                            trieuchung_dachon %}checked{% endif %} class="hidden-checkbox">
+                        <div class="pill-content">
+                            <i class="fas fa-check-circle check-icon"></i>
+                            <span class="trieuchung">{{ trieuchung }}</span>
+                        </div>
+                    </label>
+                    {% endfor %}
+                </div>
+
+                <button type="submit" class="btn phantich-btn">
+                    <i class="fas fa-search"></i> Bắt đầu phân tích thân cây
+                </button>
+            </form>
+        </section>
+        {% endif %}
+
+        <!-- Thông báo Flash -->
+        {% with messages = get_flashed_messages() %}
+        {% if messages %}
+        <div class="flash-messages">
+            {% for message in messages %}
+            <div class="flash-alert"><i class="fas fa-exclamation-circle"></i> {{ message }}</div>
+            {% endfor %}
+        </div>
+        {% endif %}
+        {% endwith %}
+
+        <!-- Kết quả phân tích -->
+        {% if ketqua %}
+        <section class="results-section">
+            <div class="result-header">
+                <h3><i class="fas fa-clipboard-check"></i> Kết quả chẩn đoán thân cây</h3>
+                <p class="sub-headertext">Dựa trên các triệu chứng, cây của bạn có thể đang gặp tình trạng sau:</p>
+            </div>
+
+            <div class="elements-grid">
+                {% for benh in ketqua %}
+                <div class="element-card">
+                    <h4 class="element-name">{{ benh.tenchat }}</h4>
+                    <div class="element-info">
+                        <div class="info-block">
+                            <strong><i class="fas fa-info-circle"></i> Dấu hiệu:</strong>
+                            <p>{{ benh.trieuchung }}</p>
+                        </div>
+                        <div class="info-block" style="background: rgba(255, 152, 0, 0.05); border-left: 4px solid #FF9800; padding: 10px; border-radius: 0 8px 8px 0;">
+                            <strong><i class="fas fa-tools"></i> Cách khắc phục:</strong>
+                            <p>{{ benh.cach_khac_phuc }}</p>
+                        </div>
+                        <div class="advice-block">
+                            <strong><i class="fas fa-lightbulb"></i> Lời khuyên:</strong>
+                            <p>{{ benh.loi_khuyen }}</p>
+                        </div>
+                        <div class="plants-block">
+                            <strong><i class="fas fa-leaf"></i> Cây thường gặp:</strong>
+                            <p>{{ benh.cay_thuong_gap }}</p>
+                        </div>
+                        <div style="margin-top: 15px; text-align: center;">
+                            <button class="btn-sm btn-solid" type="button"
+                                onclick="window.open('{{ benh.link_tracuu }}', '_blank')">Pháp đồ điều trị chi tiết</button>
+                        </div>
+                    </div>
+                </div>
+                {% endfor %}
+            </div>
+
+            <div class="result-actions">
+                <a href="{{ url_for('trang_chinh_than') }}" class="btn btn-outline">
+                    <i class="fas fa-redo"></i> Chẩn đoán lại
+                </a>
+            </div>
+
+            <p class="disclaimer">
+                <i class="fas fa-info-circle"></i> Thông tin chỉ mang tính chất tham khảo. Nên tham vấn chuyên gia nếu tình trạng bệnh nặng hoặc lan rộng.
+            </p>
+        </section>
+        {% endif %}
+
+    </div>
+
+    <!-- Thông báo cảm ơn -->
+    <div id="loicamon" class="loicamon">
+        <i class="fas fa-check"></i> Đã lưu thông tin đánh giá!
+    </div>
+
+    <script src="{{ url_for('static', filename='hieuung.js') }}"></script>
+    <script>
+        const feedbackForm = document.getElementById('danhgia');
+        if (feedbackForm) {
+            feedbackForm.addEventListener('submit', function (e) {
+                document.getElementById('loicamon').style.display = 'flex';
+                setTimeout(() => {
+                    document.getElementById('loicamon').style.display = 'none';
+                }, 4000);
+            });
+        }
+    </script>
+</body>
+
+</html>
